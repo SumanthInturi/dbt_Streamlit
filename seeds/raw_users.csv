@@ -1,0 +1,9 @@
+user_id,username,email,password_hash,full_name,role,country,created_at,is_active
+1,chef_maria,maria@foodblog.com,hashed_pw_1,Maria Gonzalez,author,Spain,2023-01-15 09:00:00,true
+2,foodie_raj,raj@foodblog.com,hashed_pw_2,Raj Patel,author,India,2023-02-20 10:30:00,true
+3,home_cook_amy,amy@foodblog.com,hashed_pw_3,Amy Johnson,reader,USA,2023-03-10 14:00:00,true
+4,taste_tester_tom,tom@foodblog.com,hashed_pw_4,Tom Williams,reader,UK,2023-04-05 08:45:00,true
+5,baker_lisa,lisa@foodblog.com,hashed_pw_5,Lisa Chen,author,Canada,2023-05-18 11:20:00,true
+6,grill_master_mike,mike@foodblog.com,hashed_pw_6,Mike Brown,author,USA,2023-06-22 16:00:00,true
+7,vegan_sarah,sarah@foodblog.com,hashed_pw_7,Sarah Davis,reader,Australia,2023-07-30 09:15:00,false
+8,pasta_pro_luigi,luigi@foodblog.com,hashed_pw_8,Luigi Rossi,author,Italy,2023-08-14 13:00:00,true

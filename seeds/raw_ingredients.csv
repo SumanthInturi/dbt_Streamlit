@@ -1,0 +1,27 @@
+ingredient_id,name,category,is_allergen,allergen_type
+1,Spaghetti,Pasta,true,Gluten
+2,Eggs,Dairy & Eggs,true,Eggs
+3,Guanciale,Meat,false,
+4,Pecorino Romano,Cheese,true,Dairy
+5,Black Pepper,Spices,false,
+6,Chicken Breast,Meat,false,
+7,Tomatoes,Vegetables,false,
+8,Heavy Cream,Dairy,true,Dairy
+9,Garlic,Vegetables,false,
+10,Ginger,Spices,false,
+11,Chocolate,Confectionery,true,Dairy
+12,Butter,Dairy,true,Dairy
+13,Flour,Grains,true,Gluten
+14,Pork Shoulder,Meat,false,
+15,BBQ Sauce,Condiments,false,
+16,Pizza Dough,Grains,true,Gluten
+17,Mozzarella,Cheese,true,Dairy
+18,Fresh Basil,Herbs,false,
+19,Olive Oil,Oils,false,
+20,Blueberries,Fruits,false,
+21,Milk,Dairy,true,Dairy
+22,Black Lentils,Legumes,false,
+23,Beef Brisket,Meat,false,
+24,Ladyfinger Biscuits,Bakery,true,Gluten
+25,Mascarpone,Cheese,true,Dairy
+26,Espresso,Beverages,false,

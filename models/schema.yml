@@ -1,0 +1,215 @@
+version: 2
+
+# ─────────────────────────────────────────
+# BRONZE
+# ─────────────────────────────────────────
+models:
+  - name: raw_users
+    description: "Bronze: Raw user records ingested from SQL Server"
+    columns:
+      - name: _raw_id
+        description: Surrogate hash of user_id + created_at
+        tests: [not_null, unique]
+      - name: _src_user_id
+        tests: [not_null]
+      - name: _raw_payload
+        tests: [not_null]
+      - name: _ingested_at
+        tests: [not_null]
+
+  - name: raw_recipes
+    description: "Bronze: Raw recipe records"
+    columns:
+      - name: _raw_id
+        tests: [not_null, unique]
+      - name: _src_recipe_id
+        tests: [not_null]
+
+  - name: raw_comments
+    description: "Bronze: Raw comment records"
+    columns:
+      - name: _raw_id
+        tests: [not_null, unique]
+
+  - name: raw_ratings
+    description: "Bronze: Raw rating records"
+    columns:
+      - name: _raw_id
+        tests: [not_null, unique]
+
+  - name: raw_page_views
+    description: "Bronze: Raw page view events"
+    columns:
+      - name: _raw_id
+        tests: [not_null, unique]
+
+  - name: raw_ingredients
+    description: "Bronze: Raw ingredient reference data"
+    columns:
+      - name: _raw_id
+        tests: [not_null, unique]
+
+# ─────────────────────────────────────────
+# SILVER
+# ─────────────────────────────────────────
+  - name: stg_users
+    description: "Silver: Cleansed, typed, SCD2 user records"
+    columns:
+      - name: user_sk
+        tests: [not_null, unique]
+      - name: user_id
+        tests: [not_null]
+      - name: email
+        tests: [not_null]
+      - name: role
+        tests:
+          - accepted_values:
+              values: ['AUTHOR', 'READER', 'ADMIN']
+      - name: _is_current
+        tests: [not_null]
+
+  - name: stg_recipes
+    description: "Silver: Cleansed recipe records with derived total_time_min"
+    columns:
+      - name: recipe_sk
+        tests: [not_null, unique]
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['published', 'draft', 'archived']
+      - name: difficulty
+        tests:
+          - accepted_values:
+              values: ['easy', 'medium', 'hard', 'unknown']
+      - name: total_time_min
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 2880
+
+  - name: stg_ratings
+    description: "Silver: Validated ratings (score 1-5 only)"
+    columns:
+      - name: rating_sk
+        tests: [not_null, unique]
+      - name: score
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 1
+              max_value: 5
+
+  - name: stg_comments
+    description: "Silver: Approved comments with char_count"
+    columns:
+      - name: comment_sk
+        tests: [not_null, unique]
+
+  - name: stg_page_views
+    description: "Silver: Cleaned page views with referrer_category"
+    columns:
+      - name: view_sk
+        tests: [not_null, unique]
+      - name: referrer_category
+        tests:
+          - accepted_values:
+              values: ['organic_search', 'social', 'direct', 'referral']
+
+  - name: stg_ingredients
+    description: "Silver: Clean ingredient reference table"
+    columns:
+      - name: ingredient_sk
+        tests: [not_null, unique]
+      - name: ingredient_id
+        tests: [not_null]
+
+  - name: stg_categories
+    description: "Silver: Category hierarchy"
+    columns:
+      - name: category_sk
+        tests: [not_null, unique]
+
+# ─────────────────────────────────────────
+# GOLD
+# ─────────────────────────────────────────
+  - name: dim_date
+    description: "Gold: Date dimension 2020–2030"
+    columns:
+      - name: date_sk
+        tests: [not_null, unique]
+      - name: full_date
+        tests: [not_null, unique]
+
+  - name: dim_user
+    description: "Gold: User dimension (SCD2)"
+    columns:
+      - name: user_sk
+        tests: [not_null, unique]
+      - name: role
+        tests:
+          - accepted_values:
+              values: ['AUTHOR', 'READER', 'ADMIN']
+
+  - name: dim_recipe
+    description: "Gold: Recipe dimension with denormalised author and category"
+    columns:
+      - name: recipe_sk
+        tests: [not_null, unique]
+
+  - name: dim_ingredient
+    description: "Gold: Ingredient dimension"
+    columns:
+      - name: ingredient_sk
+        tests: [not_null, unique]
+
+  - name: dim_geography
+    description: "Gold: Country/region lookup"
+    columns:
+      - name: geo_sk
+        tests: [not_null, unique]
+      - name: country_code
+        tests: [not_null, unique]
+
+  - name: fact_recipe_performance
+    description: "Gold: Daily per-recipe aggregation of views, ratings, comments, bookmarks"
+    columns:
+      - name: perf_sk
+        tests: [not_null, unique]
+      - name: total_views
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 10000000
+      - name: avg_rating_score
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 5
+
+  - name: fact_page_views
+    description: "Gold: Grain-level page view fact"
+    columns:
+      - name: view_fact_sk
+        tests: [not_null, unique]
+
+  - name: fact_ratings
+    description: "Gold: One row per rating event"
+    columns:
+      - name: rating_fact_sk
+        tests: [not_null, unique]
+      - name: score
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 1
+              max_value: 5
+
+  - name: fact_user_activity
+    description: "Gold: Daily user activity rollup"
+    columns:
+      - name: activity_sk
+        tests: [not_null, unique]
+
+  - name: fact_ingredient_usage
+    description: "Gold: Recipe-ingredient relationship enriched for analytics"
+    columns:
+      - name: usage_sk
+        tests: [not_null, unique]

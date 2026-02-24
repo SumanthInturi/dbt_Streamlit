@@ -1,0 +1,28 @@
+food_blog_dw:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"        # e.g. abc12345.us-east-1
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: TRANSFORMER                                      # or SYSADMIN for dev
+      database: FOOD_BLOG_DW
+      warehouse: FOOD_BLOG_WH
+      schema: PUBLIC                                         # default; overridden per layer
+      threads: 4
+      client_session_keep_alive: false
+      query_tag: dbt_food_blog
+
+    prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH') }}"
+      role: TRANSFORMER
+      database: FOOD_BLOG_DW
+      warehouse: FOOD_BLOG_WH
+      schema: PUBLIC
+      threads: 8
+      client_session_keep_alive: false
+      query_tag: dbt_food_blog_prod

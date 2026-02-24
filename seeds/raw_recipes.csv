@@ -1,0 +1,11 @@
+recipe_id,author_id,category_id,title,slug,description,prep_time_min,cook_time_min,servings,difficulty,cuisine_type,status,published_at,created_at,updated_at
+1,1,8,Classic Spaghetti Carbonara,classic-spaghetti-carbonara,Creamy Roman pasta with eggs and guanciale,15,20,4,Medium,Italian,published,2023-09-01 10:00:00,2023-08-28 09:00:00,2023-09-01 10:00:00
+2,2,9,Chicken Tikka Masala,chicken-tikka-masala,Rich and aromatic Indian curry,30,40,6,Medium,Indian,published,2023-09-05 11:00:00,2023-09-02 10:00:00,2023-09-05 11:00:00
+3,5,4,Chocolate Lava Cake,chocolate-lava-cake,Decadent molten chocolate dessert,20,12,2,Hard,French,published,2023-09-10 14:00:00,2023-09-08 12:00:00,2023-09-10 14:00:00
+4,6,10,BBQ Pulled Pork,bbq-pulled-pork,Slow-smoked tender pulled pork,20,360,8,Easy,American,published,2023-09-15 09:00:00,2023-09-12 08:00:00,2023-09-15 09:00:00
+5,8,8,Margherita Pizza,margherita-pizza,Neapolitan pizza with fresh basil and mozzarella,20,15,4,Easy,Italian,published,2023-09-20 12:00:00,2023-09-17 11:00:00,2023-09-20 12:00:00
+6,1,6,Greek Salad,greek-salad,Fresh Mediterranean salad with feta,10,0,4,Easy,Greek,published,2023-09-25 10:00:00,2023-09-23 09:00:00,2023-09-25 10:00:00
+7,2,9,Dal Makhani,dal-makhani,Slow-cooked black lentils in buttery tomato sauce,15,180,6,Easy,Indian,published,2023-10-01 11:00:00,2023-09-28 10:00:00,2023-10-01 11:00:00
+8,5,1,Fluffy Blueberry Pancakes,fluffy-blueberry-pancakes,Light and fluffy pancakes with fresh blueberries,10,20,4,Easy,American,published,2023-10-05 08:00:00,2023-10-03 07:00:00,2023-10-05 08:00:00
+9,8,8,Tiramisu,tiramisu,Classic Italian coffee dessert,30,0,8,Medium,Italian,draft,2023-10-08 14:00:00,2023-10-06 13:00:00,2023-10-08 14:00:00
+10,6,10,Smoked Brisket,smoked-brisket,Texas-style slow smoked beef brisket,30,720,10,Hard,American,published,2023-10-12 09:00:00,2023-10-09 08:00:00,2023-10-12 09:00:00

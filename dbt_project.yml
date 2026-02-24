@@ -1,0 +1,35 @@
+name: 'food_blog_dw'
+version: '1.0.0'
+config-version: 2
+
+profile: 'food_blog_dw'
+
+model-paths: ["models"]
+seed-paths:  ["seeds"]
+macro-paths: ["macros"]
+test-paths:  ["tests"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  food_blog_dw:
+    bronze:
+      +schema: BRONZE
+      +materialized: incremental
+      +incremental_strategy: append
+      +on_schema_change: append_new_columns
+    silver:
+      +schema: SILVER
+      +materialized: incremental
+      +incremental_strategy: merge
+      +on_schema_change: sync_all_columns
+    gold:
+      +schema: GOLD
+      +materialized: table
+
+seeds:
+  food_blog_dw:
+    +schema: SEEDS
+    +column_types:
+      created_at: timestamp

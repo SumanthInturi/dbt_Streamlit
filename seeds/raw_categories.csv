@@ -1,0 +1,11 @@
+category_id,name,slug,parent_id,description
+1,Breakfast,breakfast,,Morning meal recipes
+2,Lunch,lunch,,Midday meal recipes
+3,Dinner,dinner,,Evening meal recipes
+4,Desserts,desserts,,Sweet treats and baked goods
+5,Snacks,snacks,,Light bites and appetizers
+6,Vegetarian,vegetarian,,Plant-based recipes
+7,Vegan,vegan,6,Fully plant-based recipes
+8,Italian,italian,,Classic Italian cuisine
+9,Indian,indian,,Traditional Indian dishes
+10,BBQ & Grilling,bbq-grilling,,Outdoor cooking recipes
